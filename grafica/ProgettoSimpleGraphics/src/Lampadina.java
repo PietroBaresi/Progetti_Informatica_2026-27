@@ -3,83 +3,129 @@ import graphics.Ellipse;
 import graphics.Text;
 
 public class Lampadina {
-    private double potenza;
-    private int illuminazione;
-    private String colore;
-    private String nome;
-    private boolean accesa;
-    private Ellipse lampada;
-    private Text testoNome;
+    final static int minD = 20;
+    final static int maxD = 50;
 
-    public Lampadina(double potenza, int x, int y) {
-        this.potenza = (potenza < 1 || potenza > 100) ? 10 : potenza;
+    private int potenza;
+    private String colore;
+    private int intensita;
+    private boolean accesa;
+    private String nome;
+
+    Ellipse[] lampadina = new Ellipse[5];
+
+    public Lampadina(int potenza){
+        this.potenza = potenza;
+        if (this.potenza < 1 || this.potenza > 100) {
+            this.potenza = 10;
+        }
         this.colore = "giallo";
-        this.illuminazione = 100;
+        this.intensita = 100;
         this.accesa = false;
         this.nome = "";
-
-        this.lampada = new Ellipse(x, y, 50, 50);
-        this.lampada.draw();
+        for (int i = 0; i < 5; i++) {
+            lampadina[i] = new Ellipse(50, 50*i, minD, minD);
+            lampadina[i].draw();
+        }
     }
-
 
     public Lampadina(Lampadina l) {
-        this(l.potenza, (l.lampada != null ? l.lampada.getX() + 70 : 50), (l.lampada != null ? l.lampada.getY() : 50));
-        this.illuminazione = l.illuminazione;
+        this.potenza = l.potenza;
         this.colore = l.colore;
-        setNome(l.nome);
-        if (l.accesa) {
-            accendi();
+        this.intensita = l.intensita;
+        this.accesa = l.accesa;
+        this.nome = l.nome;
+    }
+
+    public Color setColore(String colore){
+        colore = colore.toLowerCase();
+        this.colore = colore;
+        if (colore.equals("rosso")){
+            return Color.RED;
+            //lampadina[n-1].setColor(Color.RED);
         }
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-        if (testoNome != null) {
-            Text t = new Text(lampada.getX(), lampada.getY() + 60, nome);
-            t.draw();
+        if (colore.equals("giallo")){
+            return Color.YELLOW;
         }
+        if (colore.equals("verde")){
+            return Color.GREEN;
+        }
+        if (colore.equals("arancio")){
+            return Color.ORANGE;
+        }
+        if (colore.equals("rosa")){
+            return Color.PINK;
+        }
+        if (colore.equals("blu")){
+            return Color.BLUE;
+        }
+        return Color.YELLOW;
     }
 
-    public void accendi() {
+    public void accendiTutte(){
         this.accesa = true;
-        aggiornaColore();
-    }
-
-    public void spegni() {
-        this.accesa = false;
-        aggiornaColore();
-    }
-
-    public void aumentaLuminosita(int valore) {
-        this.illuminazione = Math.min(100, this.illuminazione + valore);
-        aggiornaColore();
-    }
-
-    public void diminuisciLuminosita(int valore) {
-        this.illuminazione = Math.max(0, this.illuminazione - valore);
-        aggiornaColore();
-    }
-
-    public void aggiornaColore() {
-        if (lampada == null) return;
-
-        if (!this.accesa) {
-            lampada.setColor(Color.BLACK);
-        } else {
-            // Regola la tonalità di giallo in base alla luminosità (0-100%)
-            int intensita = (int) (255 * (this.illuminazione / 100.0));
-            lampada.setColor(new Color(intensita, intensita, 0));
+        for (int i = 0; i < 5; i++) {
+            lampadina[i].setColor(setColore(colore));
+            lampadina[i].fill();
         }
-        lampada.fill();
     }
+
+    public void spegniTutte(){
+        this.accesa = false;
+        for (int i = 0; i < 5; i++) {
+            lampadina[i].setColor(Color.BLACK);
+            lampadina[i].fill();
+        }
+    }
+
+    public void accendi(int n){
+        if (n > 0 && n < 6){
+            lampadina[n-1].setColor(setColore(colore));
+            lampadina[n-1].fill();
+        }
+
+    }
+
+    public void spegni(int n){
+        if (n > 0 && n < 6){
+            lampadina[n-1].setColor(Color.BLACK);
+            lampadina[n-1].fill();
+        }
+    }
+
+    public void setNome(String nome, int n){
+        this.nome = nome;
+        Text t = new Text(lampadina[n-1].getX(), lampadina[n-1].getY() + 40, nome);
+        t.draw();
+    }
+
+    public void setPotenza(int potenza, int n) {
+        this.potenza = potenza;
+        if (potenza == 100){
+            lampadina[n - 1].grow(maxD - minD, maxD - minD);
+        }
+        lampadina[n - 1].grow(minD + (potenza * 0.3), minD + (potenza * 0.3));
+    }
+
+    public void aumentaLuminosita(){
+        this.intensita +=10;
+        if (this.intensita > 100){
+            this.intensita = 100;
+        }
+    }
+
+
 
     @Override
     public String toString() {
-        return "Nome: " + this.nome + ", Potenza: " + this.potenza + " watt, Stato: " + this.accesa + ", Qta: " + this.illuminazione + "%, Colore: " + this.colore;
+        return "Lampadina{" +
+                "potenza=" + potenza +
+                ", colore='" + colore + '\'' +
+                ", intensita=" + intensita +
+                ", accesa=" + accesa +
+                ", nome='" + nome + '\'' +
+                '}';
     }
+
 }
+ 
