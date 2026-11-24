@@ -27,7 +27,7 @@ public class Main {
                     l.setNome("cucina", 4);
                     break;
                 case 5:
-                    l.setPotenza(100, 2);
+                    l.setPotenza(100, 5);
                     break;
             }
 

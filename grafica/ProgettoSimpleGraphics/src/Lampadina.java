@@ -3,8 +3,8 @@ import graphics.Ellipse;
 import graphics.Text;
 
 public class Lampadina {
-    final static int minD = 20;
-    final static int maxD = 50;
+    final static int minD = 10;
+    final static int maxD = 40;
 
     private int potenza;
     private String colore;
