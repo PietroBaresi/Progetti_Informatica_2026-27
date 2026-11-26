@@ -1,10 +1,8 @@
-import graphics.Color;
-import graphics.Ellipse;
-import graphics.Text;
+package graphics;
 
 public class Lampadina {
-    final static int minD = 10;
-    final static int maxD = 40;
+    final static int minD = 20;
+    final static int maxD = 50;
 
     private int potenza;
     private String colore;
@@ -12,7 +10,7 @@ public class Lampadina {
     private boolean accesa;
     private String nome;
 
-    Ellipse[] lampadina = new Ellipse[5];
+    Ellipse [] lampadina = new Ellipse[5];
 
     public Lampadina(int potenza){
         this.potenza = potenza;
