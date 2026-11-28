@@ -1,23 +1,20 @@
-
-
 import graphics.Color;
 import graphics.Ellipse;
 import graphics.Text;
-
-import java.util.Arrays;
 
 public class Lampadina {
     final static int MAX = 5;
     final static int minD = 20;
     final static int maxD = 50;
+    private static int contatore = 0;
 
     private int potenza;
-    private String[] colori = new String[MAX];
-    private boolean[] accese = new boolean[MAX];
+    private String colori;
+    private boolean accese;
     private int intensita;
     private String nome;
-
-    Ellipse[] lampadina = new Ellipse[MAX];
+    Ellipse lampadina;
+    Text testoNome;
 
     public Lampadina(int potenza) {
         this.potenza = potenza;
@@ -25,27 +22,51 @@ public class Lampadina {
             this.potenza = 10;
         }
         this.intensita = 100;
-        this.nome = "";
+        this.colori = "giallo";
+        this.accese = false;
 
-        for (int i = 0; i < 5; i++) {
-            this.colori[i] = "giallo";
-            this.accese[i] = false;
-            lampadina[i] = new Ellipse(50, 50 * i, minD, minD);
-            lampadina[i].draw();
+        int x = 50 + (contatore * 80);
+        contatore++; // parte da 1
 
+        lampadina = new Ellipse(x, 50, minD, minD);
+        lampadina.draw();
+        setNome("" + contatore);
+    }
+
+    public Lampadina(int potenza, int x, int y) {
+        this.potenza = potenza;
+        if (this.potenza < 1 || this.potenza > 100) {
+            this.potenza = 10;
         }
+        this.intensita = 100;
+        this.colori = "giallo";
+        this.accese = false;
 
+        contatore++; // parte da 1
+
+        lampadina = new Ellipse(x, y, minD, minD);
+        lampadina.draw();
+        setNome("" + contatore);
     }
 
     public Lampadina(Lampadina l) {
         this.potenza = l.potenza;
         this.intensita = l.intensita;
         this.nome = l.nome;
-        this.colori = l.colori.clone();
-        this.accese = l.accese.clone();
+        this.colori = l.colori;
+        this.accese = l.accese;
+
+        int x = 50 + (contatore * 80);
+        contatore++;
+        lampadina = new Ellipse(x, 50, minD, minD);
+        lampadina.draw();
+        setNome(this.nome);
+        if (this.accese) {
+            aggiornaColoriAccese();
+        }
     }
 
-    private Color calcolaColoreConBianco(String nomeColore) {
+    private Color calcolaColore(String nomeColore) {
         nomeColore = nomeColore.toLowerCase();
         Color coloreBase = Color.YELLOW;
 
@@ -71,115 +92,69 @@ public class Lampadina {
         return new Color(r, g, b);
     }
 
-    public void setColore(String colore, int n) {
-        if (n > 0 && n < 6) {
-            this.colori[n - 1] = colore.toLowerCase();
-
-            if (this.accese[n - 1]) {
-                lampadina[n - 1].setColor(calcolaColoreConBianco(this.colori[n - 1]));
-                lampadina[n - 1].fill();
-            }
-        }
-    }
-
     public void setColore(String colore) {
-        for (int i = 1; i <= 5; i++) {
-            setColore(colore, i);
-        }
+        this.colori = colore;
+        aggiornaColoriAccese();
     }
 
-    public void accendiTutte() {
-        for (int i = 0; i < 5; i++) {
-            this.accese[i] = true;
-            lampadina[i].setColor(calcolaColoreConBianco(this.colori[i]));
-            lampadina[i].fill();
-        }
+    public void accendi() {
+        this.accese = true;
+        lampadina.setColor(calcolaColore(this.colori));
+        lampadina.fill();
     }
 
-    public void spegniTutte() {
-        for (int i = 0; i < 5; i++) {
-            this.accese[i] = false;
-            lampadina[i].setColor(Color.BLACK);
-            lampadina[i].fill();
-        }
+    public void spegni() {
+        this.accese = false;
+        lampadina.setColor(Color.BLACK);
+        lampadina.fill();
     }
-
-    public void accendi(int n) {
-        if (n > 0 && n < 6) {
-            this.accese[n - 1] = true;
-            lampadina[n - 1].setColor(calcolaColoreConBianco(this.colori[n - 1]));
-            lampadina[n - 1].fill();
-        }
-    }
-
-    public void spegni(int n) {
-        if (n > 0 && n < 6) {
-            this.accese[n - 1] = false;
-            lampadina[n - 1].setColor(Color.BLACK);
-            lampadina[n - 1].fill();
-        }
-    }
-
-    public void setNome(String nome, int n) {
-        if (n > 0 && n < 6) {
-            this.nome = nome;
-            Text t = new Text(lampadina[n - 1].getX(), lampadina[n - 1].getY() + 40, nome);
-            t.draw();
-        }
-    }
-
-    public void setPotenza(int potenza, int n) {
-        this.potenza = potenza;
-        if (potenza == 100) {
-            lampadina[n - 1].grow(maxD - minD, maxD - minD);
-        }
-        }
 
     public void aumentaLuminosita() {
         this.intensita += 10;
-
         if (this.intensita > 100) {
             this.intensita = 100;
         }
-
         aggiornaColoriAccese();
     }
 
     public void diminuisciLuminosita() {
         this.intensita -= 10;
-
         if (this.intensita < 0) {
             this.intensita = 0;
         }
-
         aggiornaColoriAccese();
     }
 
+    public void setNome(String nome) {
+        this.nome = nome;
+        testoNome = new Text(lampadina.getX(), lampadina.getY() + 25, nome);
+        testoNome.draw();
+    }
+
+    public String getNome() {
+        return this.nome;
+    }
+
+    public void setPotenza(int potenza) {
+        this.potenza = potenza;
+        if (potenza == 100) {
+            lampadina.grow(maxD - minD, maxD - minD);
+        }
+    }
+
+    public void cancellaDisegno() {
+        lampadina.setColor(Color.WHITE);
+    }
+
     private void aggiornaColoriAccese() {
-        for (int i = 0; i < 5; i++) {
-            if (this.accese[i]) {
-                lampadina[i].setColor(calcolaColoreConBianco(this.colori[i]));
-                lampadina[i].fill();
-            }
+        if (this.accese) {
+            lampadina.setColor(calcolaColore(this.colori));
+            lampadina.fill();
         }
     }
 
     @Override
-
     public String toString() {
-        String s = "potenza = " + potenza + ", colori = ";
-        for (int i = 0; i < MAX; i++) {
-            s += colori[i] + ", ";
-        }
-        s += ", intensita = " + intensita + ", accese = ";
-        for (int i = 0; i < MAX; i++) {
-            s += accese[i] + ", ";
-        }
-        s += ", nome = " + nome + '\'';
-
-        return s;
+        return "potenza = " + potenza + ", colore = " + colori + ", intensita = " + intensita + ", accese = " + accese + ", nome = " + nome;
     }
-
 }
-
- 

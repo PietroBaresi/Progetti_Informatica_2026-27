@@ -1,46 +1,231 @@
-import graphics.*;
-
+import graphics.Picture;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        int scelta;
         Scanner in = new Scanner(System.in);
-        Lampadina l = new Lampadina(10);
 
+        Picture sfondo = new Picture("src/casa domotica.jpg");
+        sfondo.draw();
 
-        do{
+        Sistema casa = new Sistema();
+
+        Lampadina l1 = new Lampadina(60, 100, 140);
+        l1.accendi();
+        casa.aggiungiLampadina(l1);
+
+        Lampadina l2 = new Lampadina(100, 310, 180);
+        l2.setPotenza(100);
+        l2.setColore("arancio");
+        l2.accendi();
+        casa.aggiungiLampadina(l2);
+
+        Lampadina l3 = new Lampadina(60, 240, 390);
+        l3.setColore("giallo");
+        l3.accendi();
+        casa.aggiungiLampadina(l3);
+
+        Lampadina l4 = new Lampadina(40, 450, 380);
+        l4.setColore("blu");
+        l4.spegni();
+        casa.aggiungiLampadina(l4);
+
+        Lampadina l5 = new Lampadina(40, 620, 410);
+        l5.setColore("verde");
+        l5.spegni();
+        casa.aggiungiLampadina(l5);
+
+        Lampadina l6 = new Lampadina(60, 240, 580);
+        l6.setColore("rosa");
+        l6.spegni();
+        casa.aggiungiLampadina(l6);
+
+        Lampadina l7 = new Lampadina(60, 580, 590);
+        l7.setColore("giallo");
+        l7.spegni();
+        casa.aggiungiLampadina(l7);
+
+        Lampadina l8 = new Lampadina(40, 570, 220);
+        l8.setColore("arancio");
+        l8.accendi();
+        casa.aggiungiLampadina(l8);
+
+        int scelta;
+        do {
+            System.out.println("\n--- CASA DOMOTICA ---");
+            System.out.println("1. Aggiungi nuova lampadina");
+            System.out.println("2. Rimuovi una lampadina");
+            System.out.println("3. Imposta nome a una lampadina");
+            System.out.println("--- SINGOLA LAMPADINA ---");
+            System.out.println("4. Accendi una lampadina");
+            System.out.println("5. Spegni una lampadina");
+            System.out.println("6. Cambia colore a una lampadina");
+            System.out.println("7. Aumenta luminosita a una lampadina");
+            System.out.println("8. Diminuisci luminosita a una lampadina");
+            System.out.println("--- TUTTE LE LAMPADINE ---");
+            System.out.println("9. Accendi tutte");
+            System.out.println("10. Spegni tutte");
+            System.out.println("11. Aumenta luminosita a tutte");
+            System.out.println("12. Diminuisci luminosita a tutte");
+            System.out.println("13. Cambia colore a tutte");
+            System.out.println("14. Mostra elenco lampadine");
+            System.out.println("0. Esci");
+            System.out.print("Scelta: ");
+
             scelta = in.nextInt();
-            switch (scelta){
+            in.nextLine();
+
+            switch (scelta) {
                 case 1:
-                    l.setColore("blu");
-                    l.accendiTutte();
+                    System.out.print("Potenza (1-100): ");
+                    int potenza = in.nextInt();
+
+                    System.out.print("Posizione X sulla piantina (0-730): ");
+                    int x = in.nextInt();
+                    System.out.print("Posizione Y sulla piantina (0-730): ");
+                    int y = in.nextInt();
+                    in.nextLine();
+
+                    Lampadina nuovaLampadina = new Lampadina(potenza, x, y);
+                    nuovaLampadina.setPotenza(potenza);
+                    nuovaLampadina.accendi();
+                    casa.aggiungiLampadina(nuovaLampadina);
+                    System.out.println("Lampadina aggiunta!");
                     break;
+
                 case 2:
-                    l.setColore("rosA", 3);
-                    l.accendi(3);
+                    System.out.println(casa);
+                    System.out.print("Numero della lampadina da rimuovere: ");
+                    int numeroRimosso = in.nextInt();
+                    in.nextLine();
+                    Lampadina lampadinaRimossa = casa.getLampadina(numeroRimosso - 1);
+                    if (lampadinaRimossa != null) {
+                        casa.rimuoviLampadina(lampadinaRimossa);
+                        System.out.println("Lampadina rimossa.");
+                    } else {
+                        System.out.println("Numero non valido.");
+                    }
                     break;
+
                 case 3:
-                    l.spegniTutte();
+                    System.out.println(casa);
+                    System.out.print("Numero della lampadina a cui dare il nome: ");
+                    int numeroNome = in.nextInt();
+                    in.nextLine();
+                    Lampadina lampadinaNome = casa.getLampadina(numeroNome - 1);
+                    if (lampadinaNome != null) {
+                        System.out.print("Nuovo nome: ");
+                        String nuovoNome = in.nextLine();
+                        lampadinaNome.setNome(nuovoNome);
+                        System.out.println("Nome aggiornato!");
+                    } else {
+                        System.out.println("Numero non valido.");
+                    }
                     break;
+
                 case 4:
-                    l.setNome("cucina", 4);
+                    System.out.println(casa);
+                    System.out.print("Numero della lampadina da accendere: ");
+                    int numeroAccesa = in.nextInt();
+                    in.nextLine();
+                    Lampadina lampadinaAccesa = casa.getLampadina(numeroAccesa - 1);
+                    if (lampadinaAccesa != null) {
+                        lampadinaAccesa.accendi();
+                    } else {
+                        System.out.println("Numero non valido.");
+                    }
                     break;
+
                 case 5:
-                    l.setPotenza(50, 2);
+                    System.out.println(casa);
+                    System.out.print("Numero della lampadina da spegnere: ");
+                    int numeroSpenta = in.nextInt();
+                    in.nextLine();
+                    Lampadina lampadinaSpenta = casa.getLampadina(numeroSpenta - 1);
+                    if (lampadinaSpenta != null) {
+                        lampadinaSpenta.spegni();
+                    } else {
+                        System.out.println("Numero non valido.");
+                    }
                     break;
+
                 case 6:
-                    l.aumentaLuminosita();
+                    System.out.println(casa);
+                    System.out.print("Numero della lampadina a cui cambiare colore: ");
+                    int numeroColore = in.nextInt();
+                    in.nextLine();
+                    Lampadina lampadinaColore = casa.getLampadina(numeroColore - 1);
+                    if (lampadinaColore != null) {
+                        System.out.print("Nuovo colore (rosso, giallo, verde, arancio, rosa, blu): ");
+                        String coloreScelto = in.nextLine();
+                        lampadinaColore.setColore(coloreScelto);
+                    } else {
+                        System.out.println("Numero non valido.");
+                    }
                     break;
+
                 case 7:
-                    l.diminuisciLuminosita();
+                    System.out.println(casa);
+                    System.out.print("Numero della lampadina a cui aumentare luminosita: ");
+                    int numeroAumenta = in.nextInt();
+                    in.nextLine();
+                    Lampadina lampadinaAumenta = casa.getLampadina(numeroAumenta - 1);
+                    if (lampadinaAumenta != null) {
+                        lampadinaAumenta.aumentaLuminosita();
+                    } else {
+                        System.out.println("Numero non valido.");
+                    }
                     break;
+
                 case 8:
-                    System.out.println(l);
+                    System.out.println(casa);
+                    System.out.print("Numero della lampadina a cui diminuire luminosita: ");
+                    int numeroDiminuisci = in.nextInt();
+                    in.nextLine();
+                    Lampadina lampadinaDiminuisci = casa.getLampadina(numeroDiminuisci - 1);
+                    if (lampadinaDiminuisci != null) {
+                        lampadinaDiminuisci.diminuisciLuminosita();
+                    } else {
+                        System.out.println("Numero non valido.");
+                    }
+                    break;
+
+                case 9:
+                    casa.accendiTutte();
+                    break;
+
+                case 10:
+                    casa.spegniTutte();
+                    break;
+
+                case 11:
+                    casa.aumentaLuminosita();
+                    break;
+
+                case 12:
+                    casa.diminuisciLuminosita();
+                    break;
+
+                case 13:
+                    System.out.print("Nuovo colore per tutte: ");
+                    String nuovoColore = in.nextLine();
+                    casa.cambiaColoreTutte(nuovoColore);
+                    break;
+
+                case 14:
+                    System.out.println(casa);
+                    break;
+
+                case 0:
+                    System.out.println("Uscita...");
+                    break;
+
+                default:
+                    System.out.println("Scelta non valida.");
                     break;
             }
+        } while (scelta != 0);
 
-        }while (scelta != 0);
-
+        in.close();
     }
 }
