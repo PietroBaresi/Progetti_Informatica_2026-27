@@ -17,7 +17,7 @@ public class Main {
                     l.accendiTutte();
                     break;
                 case 2:
-                    l.setColore("rosA");
+                    l.setColore("rosA",3 );
                     l.accendi(3);
                     break;
                 case 3:
@@ -28,6 +28,12 @@ public class Main {
                     break;
                 case 5:
                     l.setPotenza(100, 5);
+                    break;
+                case 6:
+                    l.aumentaLuminosita();
+                    break;
+                case 7:
+                    l.diminuisciLuminosita();
                     break;
             }
 
