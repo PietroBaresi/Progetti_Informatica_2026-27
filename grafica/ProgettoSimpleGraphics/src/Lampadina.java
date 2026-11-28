@@ -54,15 +54,6 @@ public class Lampadina {
         this.nome = l.nome;
         this.colori = l.colori;
         this.accese = l.accese;
-
-        int x = 50 + (contatore * 80);
-        contatore++;
-        lampadina = new Ellipse(x, 50, minD, minD);
-        lampadina.draw();
-        setNome(this.nome);
-        if (this.accese) {
-            aggiornaColoriAccese();
-        }
     }
 
     private Color calcolaColore(String nomeColore) {
@@ -109,7 +100,7 @@ public class Lampadina {
     }
 
     public void aumentaLuminosita() {
-        this.intensita += 10;
+        this.intensita += 20;
         if (this.intensita > 100) {
             this.intensita = 100;
         }
@@ -117,7 +108,7 @@ public class Lampadina {
     }
 
     public void diminuisciLuminosita() {
-        this.intensita -= 10;
+        this.intensita -= 20;
         if (this.intensita < 0) {
             this.intensita = 0;
         }
