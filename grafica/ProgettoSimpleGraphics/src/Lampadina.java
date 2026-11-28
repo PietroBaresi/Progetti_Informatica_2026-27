@@ -26,7 +26,7 @@ public class Lampadina {
         this.accese = false;
 
         int x = 50 + (contatore * 80);
-        contatore++; // parte da 1
+        contatore++;
 
         lampadina = new Ellipse(x, 50, minD, minD);
         lampadina.draw();
@@ -42,7 +42,7 @@ public class Lampadina {
         this.colori = "giallo";
         this.accese = false;
 
-        contatore++; // parte da 1
+        contatore++;
 
         lampadina = new Ellipse(x, y, minD, minD);
         lampadina.draw();
