@@ -11,43 +11,35 @@ public class Main {
         Sistema casa = new Sistema();
 
         Lampadina l1 = new Lampadina(60, 100, 140);
-        l1.accendi();
         casa.aggiungiLampadina(l1);
 
         Lampadina l2 = new Lampadina(100, 310, 180);
         l2.setPotenza(100);
-        l2.setColore("arancio");
-        l2.accendi();
+        l2.setColore("giallo");
         casa.aggiungiLampadina(l2);
 
         Lampadina l3 = new Lampadina(60, 240, 390);
         l3.setColore("giallo");
-        l3.accendi();
         casa.aggiungiLampadina(l3);
 
         Lampadina l4 = new Lampadina(40, 450, 380);
-        l4.setColore("blu");
-        l4.spegni();
+        l4.setColore("giallo");
         casa.aggiungiLampadina(l4);
 
         Lampadina l5 = new Lampadina(40, 620, 410);
-        l5.setColore("verde");
-        l5.spegni();
+        l5.setColore("giallo");
         casa.aggiungiLampadina(l5);
 
         Lampadina l6 = new Lampadina(60, 240, 580);
-        l6.setColore("rosa");
-        l6.spegni();
+        l6.setColore("giallo");
         casa.aggiungiLampadina(l6);
 
         Lampadina l7 = new Lampadina(60, 580, 590);
         l7.setColore("giallo");
-        l7.spegni();
         casa.aggiungiLampadina(l7);
 
         Lampadina l8 = new Lampadina(40, 570, 220);
-        l8.setColore("arancio");
-        l8.accendi();
+        l8.setColore("giallo");
         casa.aggiungiLampadina(l8);
 
         int scelta;

@@ -3,7 +3,6 @@ import graphics.Ellipse;
 import graphics.Text;
 
 public class Lampadina {
-    final static int MAX = 5;
     final static int minD = 20;
     final static int maxD = 50;
     private static int contatore = 0;
