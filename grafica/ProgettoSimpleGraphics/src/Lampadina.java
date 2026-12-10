@@ -12,8 +12,10 @@ public class Lampadina {
     private boolean accese;
     private int intensita;
     private String nome;
-    Ellipse lampadina;
-    Text testoNome;
+    private int xIniziale;
+    private int yIniziale;
+    private Ellipse lampadina;
+    private Text testoNome;
 
     public Lampadina(int potenza) {
         this.potenza = potenza;
@@ -26,6 +28,9 @@ public class Lampadina {
 
         int x = 50 + (contatore * 80);
         contatore++;
+
+        this.xIniziale = x;
+        this.yIniziale = 50;
 
         lampadina = new Ellipse(x, 50, minD, minD);
         lampadina.draw();
@@ -43,6 +48,9 @@ public class Lampadina {
 
         contatore++;
 
+        this.xIniziale = x;
+        this.yIniziale = y;
+
         lampadina = new Ellipse(x, y, minD, minD);
         lampadina.draw();
         setNome("" + contatore);
@@ -54,6 +62,11 @@ public class Lampadina {
         this.nome = l.nome;
         this.colori = l.colori;
         this.accese = l.accese;
+        this.xIniziale = l.xIniziale;
+        this.yIniziale = l.yIniziale;
+        this.lampadina = new Ellipse(l.lampadina.getX(), l.lampadina.getY(), l.lampadina.getWidth(), l.lampadina.getHeight());
+        this.lampadina.draw();
+        setNome(l.nome);
     }
 
     private Color calcolaColore(String nomeColore) {
@@ -80,6 +93,36 @@ public class Lampadina {
         int b = (int) Math.round(coloreBase.getBlue() + (255 - coloreBase.getBlue()) * fattoreBianco);
 
         return new Color(r, g, b);
+    }
+
+    private void aggiornaPosizioneTesto() {
+        if (testoNome != null) {
+            int centroX = lampadina.getX() + (lampadina.getWidth() / 2);
+            int x = centroX - (testoNome.getWidth() / 2);
+            int y = lampadina.getY() + lampadina.getHeight() + 5;
+
+            int dx = x - testoNome.getX();
+            int dy = y - testoNome.getY();
+            testoNome.translate(dx, dy);
+        }
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+        if (testoNome != null) {
+            testoNome.translate(-2000, -2000);
+        }
+        testoNome = new Text(lampadina.getX(), lampadina.getY(), nome);
+        testoNome.draw();
+        aggiornaPosizioneTesto();
+    }
+
+    public void setPotenza(int potenza) {
+        this.potenza = potenza;
+        if (potenza == 100 && lampadina.getWidth() == minD) {
+            lampadina.grow(maxD - minD, maxD - minD);
+        }
+        aggiornaPosizioneTesto();
     }
 
     public void setColore(String colore) {
@@ -115,25 +158,23 @@ public class Lampadina {
         aggiornaColoriAccese();
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-        testoNome = new Text(lampadina.getX(), lampadina.getY() + 25, nome);
-        testoNome.draw();
-    }
-
     public String getNome() {
         return this.nome;
     }
 
-    public void setPotenza(int potenza) {
-        this.potenza = potenza;
-        if (potenza == 100) {
-            lampadina.grow(maxD - minD, maxD - minD);
-        }
+    public int getX() {
+        return this.xIniziale;
+    }
+
+    public int getY() {
+        return this.yIniziale;
     }
 
     public void cancellaDisegno() {
-        lampadina.setColor(Color.WHITE);
+        lampadina.translate(-2000, -2000);
+        if (testoNome != null) {
+            testoNome.translate(-2000, -2000);
+        }
     }
 
     private void aggiornaColoriAccese() {

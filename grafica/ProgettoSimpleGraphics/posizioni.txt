@@ -1,0 +1,24 @@
+Luce ingresso
+70
+300
+Lampada divano
+180
+210
+Luce corridoio
+370
+410
+Luce specchio
+480
+330
+Lampada scrivania
+660
+360
+Lampada comodino 1
+150
+520
+Luce armadio
+430
+580
+Lampada comodino 2
+650
+510

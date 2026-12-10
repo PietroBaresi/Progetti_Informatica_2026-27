@@ -1,4 +1,5 @@
 import graphics.Picture;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -8,38 +9,52 @@ public class Main {
         Picture sfondo = new Picture("src/casa domotica.jpg");
         sfondo.draw();
 
-        Sistema casa = new Sistema();
+        Sistema casa = null;
+        try {
+            casa = new Sistema();
+        } catch (IOException e) {
+            System.out.println("Errore nella lettura del file posizioni.txt: " + e);
+            return;
+        }
 
         Lampadina l1 = new Lampadina(60, 100, 140);
+        l1.setNome("Sala da pranzo");
         casa.aggiungiLampadina(l1);
 
         Lampadina l2 = new Lampadina(100, 310, 180);
         l2.setPotenza(100);
         l2.setColore("giallo");
+        l2.setNome("Salotto");
         casa.aggiungiLampadina(l2);
 
         Lampadina l3 = new Lampadina(60, 240, 390);
         l3.setColore("giallo");
+        l3.setNome("Cucina");
         casa.aggiungiLampadina(l3);
 
         Lampadina l4 = new Lampadina(40, 450, 380);
         l4.setColore("giallo");
+        l4.setNome("Bagno");
         casa.aggiungiLampadina(l4);
 
         Lampadina l5 = new Lampadina(40, 620, 410);
         l5.setColore("giallo");
+        l5.setNome("Lampadario studio");
         casa.aggiungiLampadina(l5);
 
         Lampadina l6 = new Lampadina(60, 240, 580);
         l6.setColore("giallo");
+        l6.setNome("Camera 1");
         casa.aggiungiLampadina(l6);
 
         Lampadina l7 = new Lampadina(60, 580, 590);
         l7.setColore("giallo");
+        l7.setNome("Camera 2");
         casa.aggiungiLampadina(l7);
 
         Lampadina l8 = new Lampadina(40, 570, 220);
         l8.setColore("giallo");
+        l8.setNome("Luce terrazza");
         casa.aggiungiLampadina(l8);
 
         int scelta;
@@ -69,20 +84,23 @@ public class Main {
 
             switch (scelta) {
                 case 1:
-                    System.out.print("Potenza (1-100): ");
-                    int potenza = in.nextInt();
+                    String elencoPos = casa.getElencoPosizioni();
+                    System.out.println(elencoPos);
 
-                    System.out.print("Posizione X sulla piantina (0-730): ");
-                    int x = in.nextInt();
-                    System.out.print("Posizione Y sulla piantina (0-730): ");
-                    int y = in.nextInt();
-                    in.nextLine();
+                    if (!elencoPos.contains("Nessuna posizione")) {
+                        System.out.print("Scegli il numero della posizione: ");
+                        int sceltaPos = in.nextInt();
 
-                    Lampadina nuovaLampadina = new Lampadina(potenza, x, y);
-                    nuovaLampadina.setPotenza(potenza);
-                    nuovaLampadina.accendi();
-                    casa.aggiungiLampadina(nuovaLampadina);
-                    System.out.println("Lampadina aggiunta!");
+                        System.out.print("Potenza (1-100): ");
+                        int potenza = in.nextInt();
+                        in.nextLine();
+
+                        if (casa.aggiungiLampadina(sceltaPos - 1, potenza)) {
+                            System.out.println("Lampadina aggiunta!");
+                        } else {
+                            System.out.println("Posizione non valida.");
+                        }
+                    }
                     break;
 
                 case 2:
