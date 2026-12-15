@@ -8,7 +8,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
 
-        Picture sfondo = new Picture("ProgettoSimpleGraphics/src/casa domotica.jpg");
+        Picture sfondo = new Picture("src/casa domotica.jpg");
         sfondo.draw();
 
         Sistema casa = null;
