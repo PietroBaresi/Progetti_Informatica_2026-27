@@ -5,6 +5,7 @@ import graphics.Text;
 public class Lampadina {
     final static int minD = 20;
     final static int maxD = 50;
+    final static int elimina = -2000;
     private static int contatore = 0;
 
     private int potenza;
@@ -110,7 +111,7 @@ public class Lampadina {
     public void setNome(String nome) {
         this.nome = nome;
         if (testoNome != null) {
-            testoNome.translate(-2000, -2000);
+            testoNome.translate(elimina, elimina);
         }
         testoNome = new Text(lampadina.getX(), lampadina.getY(), nome);
         testoNome.draw();
@@ -121,6 +122,10 @@ public class Lampadina {
         this.potenza = potenza;
         if (potenza == 100 && lampadina.getWidth() == minD) {
             lampadina.grow(maxD - minD, maxD - minD);
+        }else{
+            double diametroTarget = minD + ((this.potenza / 100.0) * (maxD - minD));
+            double delta = (diametroTarget - lampadina.getWidth()) / 2.0;
+            lampadina.grow(delta, delta);
         }
         aggiornaPosizioneTesto();
     }
@@ -171,9 +176,9 @@ public class Lampadina {
     }
 
     public void cancellaDisegno() {
-        lampadina.translate(-2000, -2000);
+        lampadina.translate(elimina, elimina);
         if (testoNome != null) {
-            testoNome.translate(-2000, -2000);
+            testoNome.translate(elimina, elimina);
         }
     }
 

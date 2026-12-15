@@ -41,7 +41,7 @@ public class Sistema {
         if (nomiDisponibili.isEmpty()) {
             return "Nessuna posizione disponibile.";
         }
-        String ris = "--- POSIZIONI DISPONIBILI ---\n";
+        String ris = "POSIZIONI DISPONIBILI\n";
         for (int i = 0; i < nomiDisponibili.size(); i++) {
             ris += (i + 1) + ". " + nomiDisponibili.get(i) + "\n";
         }

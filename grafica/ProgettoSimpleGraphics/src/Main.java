@@ -2,11 +2,13 @@ import graphics.Picture;
 import java.io.IOException;
 import java.util.Scanner;
 
+//Gruppo composto da Baresi, Golam e Wang
+
 public class Main {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
 
-        Picture sfondo = new Picture("src/casa domotica.jpg");
+        Picture sfondo = new Picture("ProgettoSimpleGraphics/src/casa domotica.jpg");
         sfondo.draw();
 
         Sistema casa = null;
@@ -27,19 +29,19 @@ public class Main {
         l2.setNome("Salotto");
         casa.aggiungiLampadina(l2);
 
-        Lampadina l3 = new Lampadina(60, 240, 390);
+        Lampadina l3 = new Lampadina(70, 240, 390);
         l3.setColore("giallo");
         l3.setNome("Cucina");
         casa.aggiungiLampadina(l3);
 
-        Lampadina l4 = new Lampadina(40, 450, 380);
+        Lampadina l4 = new Lampadina(65, 450, 380);
         l4.setColore("giallo");
         l4.setNome("Bagno");
         casa.aggiungiLampadina(l4);
 
         Lampadina l5 = new Lampadina(40, 620, 410);
         l5.setColore("giallo");
-        l5.setNome("Lampadario studio");
+        l5.setNome("Studio");
         casa.aggiungiLampadina(l5);
 
         Lampadina l6 = new Lampadina(60, 240, 580);
